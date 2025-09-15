@@ -1,0 +1,53 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Pokémones</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    .toolbar { margin-bottom: 16px; display:flex; gap:12px; align-items:center; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .card { padding: 12px; border: 1px solid #ddd; border-radius: 10px; }
+    .card h3 { margin: 4px 0 8px; }
+    .pagination a, .pagination span { margin: 0 4px; text-decoration: none; }
+    .btn { display:inline-block; padding:6px 10px; border:1px solid #ccc; border-radius:8px;}
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+  <a class="btn" href="{% url 'pokemons:create' %}">➕ Crear Pokémon</a>
+  <a class="btn" href="{% url 'pokemons:crud' %}">🧩 CRUD</a>  <!-- ← enlace nuevo -->
+</div>
+
+
+  <div class="grid">
+    {% for p in pokemons %}
+      <div class="card">
+        <h3><a href="{% url 'pokemons:detail' p.pk %}">{{ p }}</a></h3>
+        {% if p.name %}<div><strong>Nombre:</strong> {{ p.name }}</div>{% endif %}
+        {% if p.height is not None %}<div><strong>Altura:</strong> {{ p.height }}</div>{% endif %}
+        {% if p.weight is not None %}<div><strong>Peso:</strong> {{ p.weight }}</div>{% endif %}
+      </div>
+    {% empty %}
+      <p>No hay registros.</p>
+    {% endfor %}
+  </div>
+
+  {% if is_paginated %}
+    <div class="pagination" style="margin-top:16px;">
+      {% if page_obj.has_previous %}
+        <a href="?page=1">« Primera</a>
+        <a href="?page={{ page_obj.previous_page_number }}">‹ Anterior</a>
+      {% endif %}
+
+      <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Siguiente ›</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}">Última »</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Eliminar Pokémon</title>
+</head>
+<body>
+  <p><a href="{% url 'pokemons:list' %}">← Volver</a></p>
+  <h1>¿Eliminar "{{ object }}"?</h1>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Sí, eliminar</button>
+    <a href="{% url 'pokemons:detail' object.pk %}">Cancelar</a>
+  </form>
+</body>
+</html>

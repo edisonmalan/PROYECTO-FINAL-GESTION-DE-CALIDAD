@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Detalle Pokémon</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    .actions a { margin-right: 8px; }
+    img { max-width: 120px; margin: 4px; }
+  </style>
+</head>
+<body>
+  <p><a href="{% url 'pokemons:list' %}">← Volver</a></p>
+
+  <h1>{{ pokemon.name }}</h1>
+  <p><strong>Altura:</strong> {{ pokemon.height }}</p>
+  <p><strong>Peso:</strong> {{ pokemon.weight }}</p>
+  <p><strong>URL API:</strong> <a href="{{ pokemon.url }}" target="_blank">{{ pokemon.url }}</a></p>
+
+  {% if pokemon.sprites %}
+    <h3>Sprites</h3>
+    <div>
+      {% if pokemon.sprites.front_default %}<img src="{{ pokemon.sprites.front_default }}" alt="front_default">{% endif %}
+      {% if pokemon.sprites.back_default %}<img src="{{ pokemon.sprites.back_default }}" alt="back_default">{% endif %}
+      {% if pokemon.sprites.front_shiny %}<img src="{{ pokemon.sprites.front_shiny }}" alt="front_shiny">{% endif %}
+      {% if pokemon.sprites.back_shiny %}<img src="{{ pokemon.sprites.back_shiny }}" alt="back_shiny">{% endif %}
+      {% if pokemon.sprites.front_defaut_female %}<img src="{{ pokemon.sprites.front_defaut_female }}" alt="front_defaut_female">{% endif %}
+      {% if pokemon.sprites.back_default_female %}<img src="{{ pokemon.sprites.back_default_female }}" alt="back_default_female">{% endif %}
+      {% if pokemon.sprites.front_shiny_female %}<img src="{{ pokemon.sprites.front_shiny_female }}" alt="front_shiny_female">{% endif %}
+      {% if pokemon.sprites.back_shiny_female %}<img src="{{ pokemon.sprites.back_shiny_female }}" alt="back_shiny_female">{% endif %}
+    </div>
+  {% endif %}
+
+  <h3>Habilidades</h3>
+  <ul>
+    {% for ability in pokemon.ability_set.all %}
+      <li>{{ ability.name }} — <a href="{{ ability.url }}" target="_blank">API</a></li>
+    {% empty %}
+      <li>Sin habilidades registradas.</li>
+    {% endfor %}
+  </ul>
+
+  <div class="actions">
+    <a href="{% url 'pokemons:update' pokemon.pk %}">✏️ Editar</a>
+    <a href="{% url 'pokemons:delete' pokemon.pk %}">🗑️ Eliminar</a>
+  </div>
+</body>
+</html>
